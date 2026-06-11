@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>わせ飯 - 早稲田グルメまとめ</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>🍜 わせ飯</h1>
+        <p>早稲田大学周辺のグルメまとめサイト</p>
+    </header>
+
+    <main>
+        <section id="restaurant-list">
+            <h2>店舗一覧</h2>
+            <div class="filters">
+                <button onclick="filterCategory('all')">すべて</button>
+                <button onclick="filterCategory('ラーメン')">ラーメン</button>
+                <button onclick="filterCategory('定食')">定食</button>
+                <button onclick="filterCategory('カフェ')">カフェ</button>
+                <button onclick="filterCategory('チェーン')">チェーン</button>
+            </div>
+            <div id="cards-container">
+                <!-- 店舗カードがここに表示される -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 わせ飯</p>
+    </footer>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
