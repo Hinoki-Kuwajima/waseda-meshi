@@ -43,11 +43,24 @@ class Review(Base):
     rating = Column(Integer)
     comment = Column(String)
     created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     restaurant = relationship("Restaurant", back_populates="reviews")
     user = relationship("User", back_populates="reviews")
+    histories = relationship("ReviewHistory", back_populates="review")
 
     __table_args__ = (
         UniqueConstraint("restaurant_id", "user_id", name="unique_review_per_user"),
     )
-    
+
+
+class ReviewHistory(Base):
+    __tablename__ = "review_histories"
+
+    id = Column(Integer, primary_key=True, index=True)
+    review_id = Column(Integer, ForeignKey("reviews.id"), nullable=False)
+    rating = Column(Integer)
+    comment = Column(String)
+    recorded_at = Column(DateTime, default=datetime.utcnow)
+
+    review = relationship("Review", back_populates="histories")
