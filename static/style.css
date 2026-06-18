@@ -344,3 +344,106 @@ footer {
 #auth-status a:hover, #auth-status button:hover {
     background: rgba(255,255,255,0.35);
 }
+
+
+
+/* 口コミ投稿・編集フォーム */
+.review-form {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.review-form h4 {
+    margin-bottom: 0.8rem;
+}
+
+.review-form select {
+    width: 100%;
+    padding: 0.6rem;
+    margin-bottom: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.review-form textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 0.6rem;
+    margin-bottom: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.history-btn {
+    padding: 0.9rem 1rem;
+    background-color: #888;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+.history-btn:hover {
+    background-color: #666;
+}
+
+.login-prompt {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.login-prompt a {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+#history-area {
+    background: #fff3e0;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.history-card {
+    padding: 0.8rem;
+    border-bottom: 1px solid #eee;
+}
+
+.history-card:last-child {
+    border-bottom: none;
+}
+
+.history-date {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.no-history {
+    color: #888;
+    text-align: center;
+}
+
+.delete-btn {
+    padding: 0.9rem 1rem;
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}
+
+.delete-btn:hover {
+    background-color: #962d22;
+}

@@ -129,6 +129,7 @@ def get_nearby(restaurant_id: int, db: Session = Depends(get_db)):
     nearby.sort(key=lambda x: x["distance"])
     return nearby
 
+
 # 口コミ一覧API
 @app.get("/api/restaurants/{restaurant_id}/reviews")
 def get_reviews(restaurant_id: int, db: Session = Depends(get_db)):
@@ -145,6 +146,29 @@ def get_reviews(restaurant_id: int, db: Session = Depends(get_db)):
         }
         for r in reviews
     ]
+
+# 自分の口コミを取得（ログイン中のみ）
+@app.get("/api/restaurants/{restaurant_id}/my-review")
+def get_my_review(
+    restaurant_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.get_optional_user)
+):
+    if not current_user:
+        return None
+    review = db.query(models.Review).filter(
+        models.Review.restaurant_id == restaurant_id,
+        models.Review.user_id == current_user.id
+    ).first()
+    if not review:
+        return None
+    return {
+        "id": review.id,
+        "rating": review.rating,
+        "comment": review.comment,
+        "created_at": review.created_at,
+        "updated_at": review.updated_at,
+    }
 
 # 口コミ投稿API
 @app.post("/api/restaurants/{restaurant_id}/reviews")
@@ -227,3 +251,26 @@ def get_review_history(
         }
         for h in histories
     ]
+
+# 口コミ削除API
+@app.delete("/api/reviews/{review_id}")
+def delete_review(
+    review_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    review = db.query(models.Review).filter(
+        models.Review.id == review_id,
+        models.Review.user_id == current_user.id
+    ).first()
+    if not review:
+        raise HTTPException(status_code=404, detail="口コミが見つかりません")
+
+    # 関連する履歴も削除
+    db.query(models.ReviewHistory).filter(
+        models.ReviewHistory.review_id == review_id
+    ).delete()
+
+    db.delete(review)
+    db.commit()
+    return {"message": "口コミを削除しました"}
